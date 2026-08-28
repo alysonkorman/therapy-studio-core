@@ -17,6 +17,9 @@ import {
   THERAPY_STUDIO_VERSION_8_SCHEMA,
   THERAPY_STUDIO_VERSION_9_SCHEMA,
   THERAPY_STUDIO_VERSION_10_SCHEMA,
+  THERAPY_STUDIO_VERSION_11_SCHEMA,
+  THERAPY_STUDIO_VERSION_12_SCHEMA,
+  THERAPY_STUDIO_VERSION_13_SCHEMA,
 } from "./database";
 
 const databases = [];
@@ -45,7 +48,7 @@ describe("Therapy Studio database", () => {
     expect(THERAPY_STUDIO_DATABASE_NAME).toBe("therapy-studio");
     expect(THERAPY_STUDIO_DATABASE_VERSION).toBe(1);
     expect(THERAPY_STUDIO_VERSION_1_SCHEMA).toEqual({ resources: "id" });
-    expect(THERAPY_STUDIO_DATABASE_LATEST_VERSION).toBe(10);
+    expect(THERAPY_STUDIO_DATABASE_LATEST_VERSION).toBe(13);
     expect(THERAPY_STUDIO_VERSION_2_SCHEMA).toEqual({
       resources: "id",
       categories: "id",
@@ -71,23 +74,39 @@ describe("Therapy Studio database", () => {
     expect(THERAPY_STUDIO_VERSION_10_SCHEMA.accountDataSyncQueue).toBe(
       "id, entityKey, accountId, status, createdAt"
     );
+    expect(THERAPY_STUDIO_VERSION_11_SCHEMA.iSpyBoards).toBe(
+      "id, archived, updatedAt, createdAt"
+    );
+    expect(THERAPY_STUDIO_VERSION_12_SCHEMA.sceneAssetMetadata).toBe(
+      "id, origin, archived, favorite, categoryId, updatedAt"
+    );
+    expect(THERAPY_STUDIO_VERSION_12_SCHEMA.sceneUserAssets).toBe("id, createdAt");
+    expect(THERAPY_STUDIO_VERSION_13_SCHEMA.resourceLibraryItems).toBe(
+      "id, origin, archived, favorite, categoryId, subcategoryId, updatedAt, addedAt, mimeType, *roles"
+    );
   });
 
-  it("initializes version 10 with additive account-data cache and queue tables", async () => {
+  it("initializes version 13 with additive Resource Library tables", async () => {
     const database = createTestDatabase();
     await database.open();
 
-    expect(database.verno).toBe(10);
+    expect(database.verno).toBe(13);
     expect(database.tables.map((table) => table.name).sort()).toEqual([
       "accountDataCache",
       "accountDataSyncQueue",
       "categories",
+      "iSpyBoards",
       "interventionGuidance",
       "localMediaAssets",
       "playlists",
+      "resourceLibraryFiles",
+      "resourceLibraryItems",
+      "resourceLibraryTaxonomy",
       "resourceMemory",
       "resources",
+      "sceneAssetMetadata",
       "sceneDocuments",
+      "sceneUserAssets",
       "sessionProfiles",
       "whiteboardDocuments",
       "worksheetDocuments",

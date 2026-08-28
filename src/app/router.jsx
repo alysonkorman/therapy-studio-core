@@ -25,6 +25,7 @@ import NotFoundPage from "../features/not-found/NotFoundPage";
 import PromptDeckPage from "../features/prompts/PromptDeckPage";
 import PromptsPage from "../features/prompts/PromptsPage";
 import SavedPage from "../features/saved/SavedPage";
+import ResourceLibraryPage from "../features/resources/ResourceLibraryPage";
 import SceneBuilderPage from "../features/scene-builder/SceneBuilderPage";
 import SettingsPage from "../features/settings/SettingsPage";
 import WhiteboardPage from "../features/whiteboard/WhiteboardPage";
@@ -163,6 +164,7 @@ export function createAppRoutes({ enableWorkspaceLab = import.meta.env.DEV } = {
           path: "saved",
           element: <SavedPage />,
         },
+        { path: "resources", element: <ResourceLibraryPage /> },
         {
           path: "settings",
           element: <SettingsPage />,

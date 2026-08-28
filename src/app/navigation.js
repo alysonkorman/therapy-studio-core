@@ -1,6 +1,7 @@
 import {
   Brain,
   Compass,
+  FolderArchive,
   FileText,
   Heart,
   Home,
@@ -16,6 +17,7 @@ export function createNavigationItems() {
     { label: "Prompts", path: "/prompts", icon: MessageCircle },
     { label: "Interventions", path: "/interventions", icon: Brain },
     { label: "Activities", path: "/activities", icon: Compass },
+    { label: "Resource Library", path: "/resources", icon: FolderArchive },
     { label: "Worksheets", path: "/worksheets", icon: FileText },
     { label: "Whiteboard", path: "/whiteboard", icon: PenTool },
     { label: "Session Profiles", path: "/clients", icon: Users },

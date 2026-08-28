@@ -169,3 +169,13 @@ const publicManifest = Object.freeze(
 export function getIconManifest() {
   return publicManifest;
 }
+
+// Used only by the Resource Library's metadata-only TagSpaces recovery flow.
+// Relative paths are identity metadata; the SVG files themselves are never edited.
+export function getCuratedIconIdentityEntries() {
+  return iconManifestEntries.map(({ id, label, relativePath }) => ({
+    id,
+    label,
+    relativePath,
+  }));
+}

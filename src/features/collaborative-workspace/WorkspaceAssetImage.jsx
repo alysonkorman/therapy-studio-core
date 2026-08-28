@@ -1,7 +1,7 @@
 import { Shapes } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { loadIconAsset } from "../../services/icons";
+import { loadSceneAssetSource, releaseSceneAssetSource } from "./sceneAssetSource";
 
 export default function WorkspaceAssetImage({
   assetId,
@@ -14,8 +14,10 @@ export default function WorkspaceAssetImage({
 
   useEffect(() => {
     let active = true;
-    void loadIconAsset(assetId)
+    let source = null;
+    void loadSceneAssetSource(assetId)
       .then((loadedSource) => {
+        source = loadedSource;
         if (active) setLoaded({ assetId, source: loadedSource });
       })
       .catch(() => {
@@ -23,6 +25,7 @@ export default function WorkspaceAssetImage({
       });
     return () => {
       active = false;
+      releaseSceneAssetSource(assetId, source);
     };
   }, [assetId]);
 
